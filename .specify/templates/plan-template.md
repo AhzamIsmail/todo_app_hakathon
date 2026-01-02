@@ -17,14 +17,14 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Language/Version**: [e.g., TypeScript 5.0+, React 18+, Node.js 18+ or NEEDS CLARIFICATION]
+**Primary Dependencies**: [e.g., React, Tailwind CSS, Zustand, Vite or NEEDS CLARIFICATION]
+**Storage**: [if applicable, e.g., localStorage, Supabase, Firebase or N/A]
+**Testing**: [e.g., Vitest, React Testing Library or NEEDS CLARIFICATION]
+**Target Platform**: [e.g., Web browser, Mobile web, Electron or NEEDS CLARIFICATION]
+**Project Type**: [single/web/mobile - determines source structure]
+**Performance Goals**: [domain-specific, e.g., <100ms interaction, 60fps, fast load times or NEEDS CLARIFICATION]
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
@@ -58,15 +58,22 @@ specs/[###-feature]/
 ```text
 # [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
+├── components/
 ├── models/
 ├── services/
-├── cli/
-└── lib/
+├── store/
+├── hooks/
+├── utils/
+└── styles/
+
+public/
+├── index.html
+└── favicon.ico
 
 tests/
-├── contract/
+├── unit/
 ├── integration/
-└── unit/
+└── e2e/
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
@@ -79,8 +86,15 @@ backend/
 frontend/
 ├── src/
 │   ├── components/
-│   ├── pages/
-│   └── services/
+│   ├── models/
+│   ├── services/
+│   ├── store/
+│   ├── hooks/
+│   ├── utils/
+│   └── styles/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
 └── tests/
 
 # [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
